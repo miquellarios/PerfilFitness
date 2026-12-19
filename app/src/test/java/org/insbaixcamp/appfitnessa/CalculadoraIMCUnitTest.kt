@@ -58,4 +58,82 @@ class CalculadoraIMCUnitTest {
         val imc = CalculadoraIMC.calcularIMC(-70.0, 170)
         assertEquals(0.0, imc, 0.0)
     }
+
+    @Test
+    fun calcularIMC_pes80Alcada200_retorna20() {
+        // Arrange
+        val pes = 80.0
+        val alçada = 200
+
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alçada)
+
+        // Assert
+        assertEquals(20.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pesDecimal72_5Alcada175_retorna23_67() {
+        // Arrange
+        val pes = 72.5
+        val alçada = 175
+
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alçada)
+
+        // Assert
+        assertEquals(23.67, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pes65Alcada173_arrodoneixA21_72() {
+        // Arrange
+        val pes = 65.0
+        val alçada = 173
+
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alçada)
+
+        // Assert
+        assertEquals(21.72, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pes1Alcada1_retorna10000() {
+        // Arrange
+        val pes = 1.0
+        val alçada = 1
+
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alçada)
+
+        // Assert
+        assertEquals(10000.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pesIAlcadaZero_retornaZero() {
+        // Arrange
+        val pes = 0.0
+        val alçada = 0
+
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alçada)
+
+        // Assert
+        assertEquals(0.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pesNegatiuProperAZero_retornaZero() {
+        // Arrange
+        val pes = -0.01
+        val alçada = 180
+
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alçada)
+
+        // Assert
+        assertEquals(0.0, resultat, 0.000001)
+    }
 }
