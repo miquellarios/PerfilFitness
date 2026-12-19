@@ -136,4 +136,30 @@ class CalculadoraIMCUnitTest {
         // Assert
         assertEquals(0.0, resultat, 0.000001)
     }
+
+    @Test
+    fun calcularIMC_pesNaN_retornaZero() {
+        // Arrange
+        val pes = Double.NaN
+        val alçada = 170
+
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alçada)
+
+        // Assert
+        assertEquals(0.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pesInfinitPositiu_retornaZero() {
+        // Arrange
+        val pes = Double.POSITIVE_INFINITY
+        val alçada = 170
+
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alçada)
+
+        // Assert
+        assertEquals(0.0, resultat, 0.000001)
+    }
 }
